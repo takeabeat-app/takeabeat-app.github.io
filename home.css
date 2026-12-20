@@ -117,3 +117,8 @@ footer p { max-width: 46em; }
   .way { width: 240px; }
   .way .note { left: -30px; }
 }
+@media (max-width: 350px) {
+  .stage { width: 200px; }
+  .stage .note { right: -38px; font-size: 20px; }
+  .tile { transform: scale(.85); }
+}
