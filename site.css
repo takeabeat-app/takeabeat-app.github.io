@@ -9,12 +9,20 @@
   --serif: "Source Serif 4", Georgia, serif;
   color-scheme: light dark;
 }
+/* No choice made: follow the device. A choice made with the button wins. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #16130E; --band: #1D1914; --card: #26211A; --accent: #7DB298; --clay: #DB8E67;
     --text: #F2EEE8; --muted: #A59E93; --line: rgba(255, 245, 230, 0.12);
     --button: #7DB298; --on-button: #16130E;
   }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16130E; --band: #1D1914; --card: #26211A; --accent: #7DB298; --clay: #DB8E67;
+  --text: #F2EEE8; --muted: #A59E93; --line: rgba(255, 245, 230, 0.12);
+  --button: #7DB298; --on-button: #16130E;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -50,3 +58,24 @@ footer a[aria-current] { color: var(--text); text-decoration: none; }
   header nav a { padding: 0 9px; }
   .brand { font-size: 18px; gap: 10px; }
 }
+
+/* Light / dark button. Hidden until the script runs, so it never shows without working. */
+.theme { display: none; width: 44px; height: 44px; margin: 0 -4px 0 6px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; place-items: center; flex: none; }
+.js .theme { display: grid; }
+.theme span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); }
+.theme:hover span { border-color: var(--accent); }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 50%; }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun, .is-dark .theme .moon { display: none; }
+.is-dark .theme .sun { display: block; }
+.brand { white-space: nowrap; }
+@media (max-width: 640px) {
+  .js header .in { gap: 4px; }
+  .js header nav { margin-right: 0; gap: 0; }
+  .js header nav a { padding: 0 7px; }
+  .js .brand { gap: 8px; }
+  .js .brand img { width: 34px; height: 34px; }
+  .theme { margin-left: 0; }
+}
+/* Very narrow phones: Pricing is on the home page itself. */
+@media (max-width: 359px) { .js header nav a[href$="#pricing"] { display: none; } }
