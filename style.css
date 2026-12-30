@@ -53,4 +53,26 @@ main p:last-child { margin-bottom: 0; }
   .items li { padding: 14px 16px; }
   .contact-card { flex-direction: column; gap: 12px; padding: 20px; }
 }
-.works { margin-top: 32px; }
+
+/* A short notice the reader can close. Closing is not remembered: nothing is saved in the browser. */
+.notice { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px; padding: 14px 8px 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.notice-icon { flex: none; width: 24px; height: 24px; margin-top: 2px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; }
+.notice p { flex: 1; margin: 0; font-size: 16px; line-height: 1.55; }
+.notice strong { display: block; }
+.notice p > span { color: var(--lead); }
+.notice button { display: none; flex: none; width: 44px; height: 44px; margin: -8px 0; padding: 12px; border: 0; background: none; cursor: pointer; }
+.js .notice button { display: block; }
+.notice button svg { display: block; width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* Problems and fixes: one panel, a row per problem; the answer opens on tap. Plain <details>, no script. */
+.fixes { list-style: none; margin: 16px 0; background: var(--card); border-radius: 20px; padding: 4px 24px; box-shadow: 0 0 0 1px var(--line); }
+.fixes li + li { border-top: 1px solid var(--line); }
+.fixes summary { display: flex; gap: 14px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+.fixes summary::-webkit-details-marker { display: none; }
+.fixes summary strong { flex: 1; min-width: 0; line-height: 1.35; }
+.fixes .icon { background: color-mix(in srgb, var(--clay) 13%, transparent); stroke: var(--clay); }
+.fixes .plus { flex: none; width: 22px; height: 22px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+.fixes summary:hover .plus { stroke: var(--clay); }
+.fixes details[open] .bar { display: none; }
+.fixes details p { margin: 0; padding: 0 36px 20px 54px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+@media (max-width: 480px) { .fixes { padding: 2px 16px; } .fixes details p { padding-right: 0; } }
