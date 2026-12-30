@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="site.css?v=4">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><div class="in">
@@ -20,19 +20,19 @@
 </div></header>
 
 <main>
-<div class="title"><div class="in">
-<h1>Support</h1>
-<p class="meta">Find a quick answer below, or <a href="#email">email us</a>.</p>
+<div class="band help-title"><div class="in">
+<h1>How can we help?</h1>
+<ul class="jump"><li><a href="#using">Using Take a Beat</a></li><li><a href="#fixes">Fix a problem</a></li><li><a href="#email">Email us</a></li></ul>
 </div></div>
 
-<div class="band body"><div class="in">
+<div class="band body help-body"><div class="in">
 <div class="notice">
   <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600h.01"/></svg>
   <p><strong>Take a Beat needs iOS 26.5 or later</strong><span>To check your iPhone, open <span class="path">Settings › General › About</span>.</span></p>
   <button type="button" aria-label="Close this notice" onclick="this.parentNode.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
 </div>
 
-<section>
+<section id="using">
   <h2><span>Using Take a Beat</span></h2>
   <ul class="items">
     <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg><div><strong>Open a locked app</strong><span>Tap the locked app, then tap the unlock button below <span class="path">Stay focused</span>. Say why, finish the short challenge and choose how long to stay: 5 to 30 minutes. You have 5 opens a day across all your locked apps. A new day starts at 4 AM. In Strict Mode, you can’t open locked apps at all.</span></div></li>
@@ -44,7 +44,7 @@
   </ul>
 </section>
 
-<section>
+<section id="fixes">
   <h2><span>When something isn’t right</span></h2>
   <ul class="fixes">
     <li><details><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><strong>Nothing gets locked</strong><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="bar" d="M12 5v14"/></svg></summary><p>Screen Time access may be off. Open Take a Beat and tap <span class="path">Turn access back on</span>. iOS also needs your iPhone to have a passcode.</p></details></li>
